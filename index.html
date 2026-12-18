@@ -206,7 +206,59 @@ section{padding:72px 0}
   width: auto;
   display: block;
 }
+
+/* ===== TAMBAHAN: TESTIMONI, BONUS, DAN HARGA ===== */
+.testimonials{background:#f5f9ff}
+.testimonial-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}
+.phone-shell{width:min(330px,100%);margin:auto;padding:12px;border:8px solid #102449;border-radius:38px;background:#102449;box-shadow:0 25px 60px #10244930}
+.phone-screen{min-height:490px;border-radius:25px;overflow:hidden;background:#e9f5ed;display:flex;flex-direction:column}
+.wa-top{background:#087e68;color:white;padding:17px 15px;font-weight:800;display:flex;gap:10px;align-items:center}
+.wa-avatar{width:35px;height:35px;border-radius:50%;background:#d8f3e4;color:#087e68;display:grid;place-items:center}
+.wa-chat{padding:17px 12px;display:flex;flex:1;flex-direction:column;gap:12px;background:linear-gradient(#e9f5ed,#e2f0e7)}
+.wa-bubble{max-width:88%;padding:11px 12px;border-radius:12px;background:white;color:#334155;font-size:12px;line-height:1.55;box-shadow:0 2px 5px #0000000a}
+.wa-bubble.me{align-self:flex-end;background:#d8fdd2}
+.wa-time{display:block;text-align:right;color:#7b8b82;font-size:9px;margin-top:5px}
+.testimonial-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:15px}
+.testimonial-controls button{border:0;background:#1762f5;color:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
+.testimonial-dots{display:flex;gap:7px}
+.testimonial-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#b8c9df;cursor:pointer}
+.testimonial-dots button.active{background:#1762f5;width:22px;border-radius:8px}
+.written-testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:38px}
+.written-card{padding:22px;border:1px solid #e0eaf7;border-radius:17px;background:#fff;box-shadow:0 10px 25px #123a7408}
+.written-card p{font-size:14px;line-height:1.75;color:#5e6f87;margin:12px 0}
+.written-card b{color:#102449;font-size:13px}
+.written-stars{color:#f5a623;letter-spacing:2px}
+.bonus-panel{margin:25px 0 28px;padding:20px;border-radius:17px;background:linear-gradient(135deg,#fff5df,#fffaf0);border:1px solid #f6d99b;color:#5a3b0a}
+.bonus-tag{display:inline-block;background:#f3a51d;color:#fff;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.bonus-panel h3{font:800 20px Manrope;margin:12px 0 7px;color:#67430a}
+.bonus-panel p{font-size:13px;line-height:1.65;margin:0;color:#795b2b}
+.bonus-progress{height:11px;border-radius:99px;background:#f0dfbd;overflow:hidden;margin:15px 0 8px}
+.bonus-progress span{display:block;width:60%;height:100%;border-radius:99px;background:linear-gradient(90deg,#f0a51c,#ed7b20)}
+.bonus-count{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:#795b2b}
+.price-old{font-size:16px;color:#94a3b8;text-decoration:line-through;margin-top:19px}
+.price-big{margin:3px 0 5px}
+.price-big small{font-size:14px;letter-spacing:0;color:#64748b}
+.price-card .price-note{margin-bottom:4px}
+@media(max-width:800px){.testimonial-layout{grid-template-columns:1fr}.written-testimonials{grid-template-columns:1fr}.phone-screen{min-height:450px}}
+
 </style>
+
+<!-- META PIXEL: GANTI 123456789012345 DENGAN PIXEL ID META ANDA -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','123456789012345');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'PosyMart',content_type:'product'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=123456789012345&ev=PageView&noscript=1"
+/></noscript>
+
 </head>
 <body>
 <!-- =====================================================
@@ -336,6 +388,56 @@ section{padding:72px 0}
 <!-- 9. CARA MULAI MENGGUNAKAN POSYMART -->
 <section class="how"><div class="container"><div class="section-head reveal"><div class="kicker">Mulai dengan mudah</div><h2>Mulai Kelola Toko dengan PosyMart.</h2><p>Alur sederhana untuk mulai menggunakan sistem kasir Anda.</p></div>
 <div class="steps"><div class="step reveal"><div class="step-num">01</div><h3>Dapatkan Akses</h3><p>Lakukan pembelian PosyMart dan ikuti petunjuk aktivasi yang diberikan.</p></div><div class="step reveal delay-1"><div class="step-num">02</div><h3>Atur Data Toko</h3><p>Masukkan produk, harga, stok, supplier, dan data lain yang dibutuhkan.</p></div><div class="step reveal delay-2"><div class="step-num">03</div><h3>Mulai Bertransaksi</h3><p>Gunakan PosyMart untuk membantu mencatat transaksi dan mengelola aktivitas toko.</p></div></div></div></section>
+
+<!-- TESTIMONI: GANTI ISI CHAT DAN NAMA DENGAN TESTIMONI PELANGGAN ASLI -->
+<section class="testimonials" id="testimoni">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">Cerita pengguna PosyMart</div>
+   <h2>Begini Pengalaman Menggunakan PosyMart.</h2>
+   <p>Lihat contoh tampilan percakapan pelanggan. Ganti teks contoh berikut dengan chat WhatsApp asli yang sudah mendapat izin untuk ditampilkan.</p>
+  </div>
+  <div class="testimonial-layout">
+   <div class="reveal">
+    <div class="phone-shell">
+     <div class="phone-screen">
+      <div class="wa-top"><div class="wa-avatar">PM</div><div>WhatsApp<br><small style="font-weight:400">Contoh tampilan testimoni</small></div></div>
+      <div class="wa-chat" id="waChat">
+       <div class="wa-bubble">Halo kak, setelah pakai PosyMart pencatatan transaksi jadi lebih rapi.<span class="wa-time">10.12</span></div>
+       <div class="wa-bubble me">Wah, syukurlah kak. Bagian mana yang paling membantu?<span class="wa-time">10.13 ✓✓</span></div>
+       <div class="wa-bubble">Saya terbantu buat cek stok dan lihat laporan penjualan. Jadi lebih gampang pantau toko.<span class="wa-time">10.14</span></div>
+      </div>
+     </div>
+    </div>
+    <div class="testimonial-controls">
+     <button type="button" id="waPrev" aria-label="Testimoni sebelumnya">‹</button>
+     <div class="testimonial-dots" id="waDots">
+      <button class="active" type="button" aria-label="Testimoni 1"></button>
+      <button type="button" aria-label="Testimoni 2"></button>
+      <button type="button" aria-label="Testimoni 3"></button>
+     </div>
+     <button type="button" id="waNext" aria-label="Testimoni berikutnya">›</button>
+    </div>
+   </div>
+   <div class="reveal delay-1">
+    <div class="kicker">Lebih praktis setiap hari</div>
+    <h2 style="font:800 clamp(25px,3vw,34px)/1.2 Manrope;color:var(--navy);margin:13px 0">Bantu Kelola Transaksi Tanpa Ribet.</h2>
+    <p style="color:var(--muted);line-height:1.8">PosyMart membantu menyatukan pencatatan penjualan, stok, dan aktivitas toko dalam satu aplikasi.</p>
+    <ul class="check-list" style="padding-left:0">
+     <li style="color:#52627b">Catat transaksi lebih teratur</li>
+     <li style="color:#52627b">Pantau stok dan data produk</li>
+     <li style="color:#52627b">Lihat laporan untuk membantu evaluasi toko</li>
+    </ul>
+   </div>
+  </div>
+  <div class="written-testimonials">
+   <article class="written-card reveal"><div class="written-stars">★★★★★</div><p>“[Masukkan kutipan pengalaman pelanggan asli tentang kemudahan mencatat transaksi.]”</p><b>[Nama/inisial pelanggan] · [Jenis usaha]</b></article>
+   <article class="written-card reveal delay-1"><div class="written-stars">★★★★★</div><p>“[Masukkan kutipan asli tentang fitur stok, produk, atau laporan yang paling membantu.]”</p><b>[Nama/inisial pelanggan] · [Jenis usaha]</b></article>
+   <article class="written-card reveal delay-2"><div class="written-stars">★★★★★</div><p>“[Masukkan kutipan asli tentang pengalaman menggunakan PosyMart sehari-hari.]”</p><b>[Nama/inisial pelanggan] · [Jenis usaha]</b></article>
+  </div>
+ </div>
+</section>
+
 <!-- =====================================================
      10. SECTION HARGA / PENAWARAN
      Edit tulisan harga dan detail penawaran di bagian ini.
@@ -343,8 +445,16 @@ section{padding:72px 0}
 <section class="offer" id="harga"><div class="container offer-wrap">
 <div class="reveal"><div class="kicker" style="color:#8fc4ff">Investasi untuk operasional toko</div><h2>Bayar Sekali. Gunakan PosyMart Selamanya.</h2><p class="offer-copy">Tidak perlu memikirkan tagihan langganan setiap bulan. Dapatkan akses PosyMart dengan satu kali pembelian dan gunakan untuk mendukung operasional bisnis Anda.</p>
 <ul class="check-list"><li>Akses aplikasi kasir PosyMart</li><li>Fitur penjualan dan closing kasir</li><li>Manajemen produk, gudang, dan supplier</li><li>Data pelanggan, pesanan, laporan, dan diskon</li><li>Dapat digunakan di HP maupun tablet</li><li>Tanpa biaya langganan bulanan</li></ul></div>
-<div class="price-card reveal delay-1"><div class="price-label">Penawaran PosyMart</div><div class="price-title">Akses Selamanya</div><!-- EDIT TEKS HARGA DI BARIS DI BAWAH INI. Contoh: Rp299.000 -->
-<div class="price-big">Sekali Bayar</div><!-- EDIT KETERANGAN HARGA DI BARIS DI BAWAH INI -->
+<div class="price-card reveal delay-1"><div class="price-label">Penawaran PosyMart</div><div class="price-title">Akses Selamanya</div>
+<div class="bonus-panel">
+ <span class="bonus-tag">BONUS SPESIAL • 10 PEMBELI PERTAMA</span>
+ <h3>Bonus Khusus untuk 10 Orang Pertama!</h3>
+ <p>Dapatkan bonus spesial saat membeli PosyMart selama kuota promo masih tersedia.</p>
+ <div class="bonus-progress" role="progressbar" aria-label="Kuota bonus terpakai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6"><span></span></div>
+ <div class="bonus-count"><span>6 dari 10 kuota terisi</span><span>Tersisa 4 kuota</span></div>
+</div>
+<!-- EDIT TEKS HARGA DI BARIS DI BAWAH INI. Contoh: Rp299.000 -->
+<div class="price-old">Harga normal: Rp[HARGA NORMAL]</div><div class="price-big">Rp[HARGA PROMO]</div><div class="price-note">Sekali Bayar • Akses selamanya</div><!-- EDIT KETERANGAN HARGA DI BARIS DI BAWAH INI -->
 <div class="price-note">Tidak ada biaya langganan bulanan.</div><hr class="price-divider"><ul class="check-list"><li>Seluruh fitur utama PosyMart</li><li>Penggunaan di HP dan tablet</li><li>Dukungan operasional online & offline*</li><li>Pencatatan dan backup spreadsheet*</li></ul><a class="btn" href="https://dito-digital.myscalev.com/checkout-flow-baru-2" target="_blank" rel="noopener noreferrer" id="buyBtn">Dapatkan PosyMart Sekarang <span>→</span></a><p class="fineprint">Harga dan detail aktivasi dapat dikonfirmasi melalui admin. Pastikan membaca ketentuan penggunaan sebelum membeli.</p></div>
 </div></section>
 <!-- 11. FAQ / PERTANYAAN YANG SERING DIAJUKAN -->
@@ -395,5 +505,48 @@ const pesan=encodeURIComponent('Halo, saya tertarik membeli aplikasi kasir PosyM
 const waUrl='https://wa.me/'+WHATSAPP_ADMIN+'?text='+pesan;
 document.getElementById('buyBtn').href=waUrl;
 document.querySelectorAll('a[href="#harga"]').forEach(a=>{if(a.id!=='buyBtn')a.addEventListener('click',()=>{})});
+
+// SLIDER TESTIMONI WHATSAPP — GANTI TEKS CONTOH DENGAN CHAT ASLI.
+const waTestimonials = [
+ [
+  ['Halo kak, setelah pakai PosyMart pencatatan transaksi jadi lebih rapi.','10.12','left'],
+  ['Wah, syukurlah kak. Bagian mana yang paling membantu?','10.13 ✓✓','right'],
+  ['Saya terbantu buat cek stok dan lihat laporan penjualan. Jadi lebih gampang pantau toko.','10.14','left']
+ ],
+ [
+  ['Aplikasinya membantu saya mencatat transaksi toko setiap hari.','09.20','left'],
+  ['Terima kasih sudah menggunakan PosyMart, kak.','09.21 ✓✓','right'],
+  ['Sekarang data produk dan stok lebih mudah dipantau.','09.22','left']
+ ],
+ [
+  ['Laporan penjualannya membantu saya mengevaluasi toko.','14.05','left'],
+  ['Senang mendengarnya, kak. Semoga usahanya makin lancar!','14.06 ✓✓','right'],
+  ['Aamiin, terima kasih.','14.07','left']
+ ]
+];
+let waIndex = 0;
+const waChat = document.getElementById('waChat');
+const waDots = [...document.querySelectorAll('#waDots button')];
+function renderWaTestimonial(){
+ if(!waChat) return;
+ waChat.innerHTML = '';
+ waTestimonials[waIndex].forEach(([message,time,side])=>{
+  const bubble=document.createElement('div');
+  bubble.className='wa-bubble'+(side==='right'?' me':'');
+  bubble.append(document.createTextNode(message));
+  const stamp=document.createElement('span');
+  stamp.className='wa-time'; stamp.textContent=time;
+  bubble.append(stamp); waChat.append(bubble);
+ });
+ waDots.forEach((dot,i)=>dot.classList.toggle('active',i===waIndex));
+}
+document.getElementById('waPrev')?.addEventListener('click',()=>{
+ waIndex=(waIndex-1+waTestimonials.length)%waTestimonials.length;renderWaTestimonial();
+});
+document.getElementById('waNext')?.addEventListener('click',()=>{
+ waIndex=(waIndex+1)%waTestimonials.length;renderWaTestimonial();
+});
+waDots.forEach((dot,i)=>dot.addEventListener('click',()=>{waIndex=i;renderWaTestimonial()}));
+
 </script>
 </body></html>

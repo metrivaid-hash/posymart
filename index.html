@@ -506,47 +506,53 @@ const waUrl='https://wa.me/'+WHATSAPP_ADMIN+'?text='+pesan;
 document.getElementById('buyBtn').href=waUrl;
 document.querySelectorAll('a[href="#harga"]').forEach(a=>{if(a.id!=='buyBtn')a.addEventListener('click',()=>{})});
 
-// SLIDER TESTIMONI WHATSAPP — GANTI TEKS CONTOH DENGAN CHAT ASLI.
-const waTestimonials = [
- [
-  ['Halo kak, setelah pakai PosyMart pencatatan transaksi jadi lebih rapi.','10.12','left'],
-  ['Wah, syukurlah kak. Bagian mana yang paling membantu?','10.13 ✓✓','right'],
-  ['Saya terbantu buat cek stok dan lihat laporan penjualan. Jadi lebih gampang pantau toko.','10.14','left']
- ],
- [
-  ['Aplikasinya membantu saya mencatat transaksi toko setiap hari.','09.20','left'],
-  ['Terima kasih sudah menggunakan PosyMart, kak.','09.21 ✓✓','right'],
-  ['Sekarang data produk dan stok lebih mudah dipantau.','09.22','left']
- ],
- [
-  ['Laporan penjualannya membantu saya mengevaluasi toko.','14.05','left'],
-  ['Senang mendengarnya, kak. Semoga usahanya makin lancar!','14.06 ✓✓','right'],
-  ['Aamiin, terima kasih.','14.07','left']
- ]
+// SLIDER GAMBAR TESTIMONI WHATSAPP (GITHUB)
+const waSlideImages = [
+ {
+  src: 'https://raw.githubusercontent.com/USERNAME/REPO/main/testimoni-1.jpg',
+  alt: 'Screenshot testimoni pengguna PosyMart 1'
+ },
+ {
+  src: 'https://raw.githubusercontent.com/USERNAME/REPO/main/testimoni-2.jpg',
+  alt: 'Screenshot testimoni pengguna PosyMart 2'
+ },
+ {
+  src: 'https://raw.githubusercontent.com/USERNAME/REPO/main/testimoni-3.jpg.jpg',
+  alt: 'Screenshot testimoni pengguna PosyMart 3'
+ }
 ];
+
 let waIndex = 0;
-const waChat = document.getElementById('waChat');
+const waSlideImg = document.getElementById('waSlideImg');
 const waDots = [...document.querySelectorAll('#waDots button')];
-function renderWaTestimonial(){
- if(!waChat) return;
- waChat.innerHTML = '';
- waTestimonials[waIndex].forEach(([message,time,side])=>{
-  const bubble=document.createElement('div');
-  bubble.className='wa-bubble'+(side==='right'?' me':'');
-  bubble.append(document.createTextNode(message));
-  const stamp=document.createElement('span');
-  stamp.className='wa-time'; stamp.textContent=time;
-  bubble.append(stamp); waChat.append(bubble);
- });
- waDots.forEach((dot,i)=>dot.classList.toggle('active',i===waIndex));
+
+function renderWaSlide() {
+ if (!waSlideImg || !waSlideImages.length) return;
+ const current = waSlideImages[waIndex];
+ waSlideImg.src = current.src;
+ waSlideImg.alt = current.alt;
+ waDots.forEach((dot, i) => dot.classList.toggle('active', i === waIndex));
 }
-document.getElementById('waPrev')?.addEventListener('click',()=>{
- waIndex=(waIndex-1+waTestimonials.length)%waTestimonials.length;renderWaTestimonial();
+
+document.getElementById('waPrev')?.addEventListener('click', () => {
+ waIndex = (waIndex - 1 + waSlideImages.length) % waSlideImages.length;
+ renderWaSlide();
 });
-document.getElementById('waNext')?.addEventListener('click',()=>{
- waIndex=(waIndex+1)%waTestimonials.length;renderWaTestimonial();
+
+document.getElementById('waNext')?.addEventListener('click', () => {
+ waIndex = (waIndex + 1) % waSlideImages.length;
+ renderWaSlide();
 });
-waDots.forEach((dot,i)=>dot.addEventListener('click',()=>{waIndex=i;renderWaTestimonial()}));
+
+waDots.forEach((dot, i) => {
+ dot.addEventListener('click', () => {
+  if (!waSlideImages[i]) return;
+  waIndex = i;
+  renderWaSlide();
+ });
+});
+
+renderWaSlide();
 
 </script>
 </body></html>

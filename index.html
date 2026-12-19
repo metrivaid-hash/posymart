@@ -261,8 +261,25 @@ section{padding:72px 0}
   border-radius: 8px;
   background: #fff;
 }
+.wa-chat {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
 
-</style>
+.wa-testimonial-image {
+  display: block;
+  width: 100%;
+  height: 450px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  background: #fff;
+}
 </style>
 
 <!-- META PIXEL: GANTI 123456789012345 DENGAN PIXEL ID META ANDA -->
@@ -421,19 +438,24 @@ src="https://www.facebook.com/tr?id=123456789012345&ev=PageView&noscript=1"
   </div>
   <div class="testimonial-layout">
    <div class="reveal">
-    <div class="phone-shell">
-     <div class="phone-screen">
-      <div class="wa-top"><div class="wa-avatar">PM</div><div>WhatsApp<br><small style="font-weight:400">Contoh tampilan testimoni</small></div></div>
-      <div class="wa-chat" id="waChat">
-  <img
-    id="waSlideImg"
-    class="wa-testimonial-image"
-    src=""
-    alt="Testimoni pengguna PosyMart"
-  >
-</div>
-     </div>
+    <div class="phone-screen">
+  <div class="wa-top">
+    <div class="wa-avatar">PM</div>
+    <div>
+      WhatsApp<br>
+      <small style="font-weight:400">Testimoni pelanggan</small>
     </div>
+  </div>
+
+  <div class="wa-chat">
+    <img
+      id="waSlideImg"
+      class="wa-testimonial-image"
+      src=""
+      alt="Testimoni pelanggan PosyMart"
+    >
+  </div>
+</div>
     <div class="testimonial-controls">
      <button type="button" id="waPrev" aria-label="Testimoni sebelumnya">‹</button>
      <div class="testimonial-dots" id="waDots">
@@ -533,48 +555,45 @@ document.querySelectorAll('a[href="#harga"]').forEach(a=>{if(a.id!=='buyBtn')a.a
 
 // SLIDER GAMBAR TESTIMONI WHATSAPP (GITHUB)
 const waSlideImages = [
-  {
-    src: 'https://raw.githubusercontent.com/tokoposy/posymart/main/testimoni-1.jpg',
-    alt: 'Testimoni pelanggan 1'
-  },
-  {
-    src: 'https://raw.githubusercontent.com/tokoposy/posymart/main/testimoni-2.jpg',
-    alt: 'Testimoni pelanggan 2'
-  },
-  {
-    src: 'https://raw.githubusercontent.com/tokoposy/posymart/main/testimoni-3.jpg',
-    alt: 'Testimoni pelanggan 3'
-  }
+  'https://github.com/metrivaid-hash/posymart/blob/77354dfcc61aec6d17df89e8c3180a242801c409/testimoni-1.jpg',
+  'https://github.com/metrivaid-hash/posymart/blob/77354dfcc61aec6d17df89e8c3180a242801c409/testimoni-2.jpg',
+  'https://github.com/metrivaid-hash/posymart/blob/77354dfcc61aec6d17df89e8c3180a242801c409/testimoni-3.jpg'
 ];
 
-let waIndex = 1;
+let waIndex = 0;
+
 const waSlideImg = document.getElementById('waSlideImg');
 const waDots = [...document.querySelectorAll('#waDots button')];
 
 function renderWaSlide() {
- if (!waSlideImg || !waSlideImages.length) return;
- const current = waSlideImages[waIndex];
- waSlideImg.src = current.src;
- waSlideImg.alt = current.alt;
- waDots.forEach((dot, i) => dot.classList.toggle('active', i === waIndex));
+  if (!waSlideImg) return;
+
+  waSlideImg.src = waSlideImages[waIndex];
+
+  waSlideImg.onerror = () => {
+    console.error('Gagal memuat gambar:', waSlideImg.src);
+  };
+
+  waDots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === waIndex);
+  });
 }
 
-document.getElementById('waPrev')?.addEventListener('click', () => {
- waIndex = (waIndex - 1 + waSlideImages.length) % waSlideImages.length;
- renderWaSlide();
+document.getElementById('waPrev').addEventListener('click', () => {
+  waIndex = (waIndex - 1 + waSlideImages.length) % waSlideImages.length;
+  renderWaSlide();
 });
 
-document.getElementById('waNext')?.addEventListener('click', () => {
- waIndex = (waIndex + 1) % waSlideImages.length;
- renderWaSlide();
+document.getElementById('waNext').addEventListener('click', () => {
+  waIndex = (waIndex + 1) % waSlideImages.length;
+  renderWaSlide();
 });
 
 waDots.forEach((dot, i) => {
- dot.addEventListener('click', () => {
-  if (!waSlideImages[i]) return;
-  waIndex = i;
-  renderWaSlide();
- });
+  dot.addEventListener('click', () => {
+    waIndex = i;
+    renderWaSlide();
+  });
 });
 
 renderWaSlide();
